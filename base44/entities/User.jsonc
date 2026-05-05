@@ -1,0 +1,74 @@
+{
+  "name": "User",
+  "type": "object",
+  "properties": {
+    "role": {
+      "type": "string",
+      "description": "The role of the user in the app",
+      "enum": [
+        "admin",
+        "user"
+      ]
+    },
+    "first_name": {
+      "type": "string",
+      "description": "User's first name, captured during onboarding"
+    },
+    "notifications_enabled": {
+      "type": "boolean",
+      "description": "Whether the user has enabled daily reminder notifications",
+      "default": true
+    },
+    "onboarding_completed": {
+      "type": "boolean",
+      "description": "Whether the user has completed the onboarding flow",
+      "default": false
+    },
+    "subscription_status": {
+      "type": "string",
+      "description": "Current subscription status",
+      "enum": [
+        "trial",
+        "active",
+        "cancelled",
+        "expired"
+      ]
+    },
+    "trial_end_date": {
+      "type": "string",
+      "format": "date",
+      "description": "Date when the trial ends"
+    },
+    "subscription_plan": {
+      "type": "string",
+      "description": "The subscription plan the user is on",
+      "enum": [
+        "monthly",
+        "annual"
+      ]
+    },
+    "stripe_customer_id": {
+      "type": "string",
+      "description": "Stripe customer ID for this user"
+    },
+    "stripe_subscription_id": {
+      "type": "string",
+      "description": "Stripe subscription ID for this user"
+    },
+    "biological_sex": {
+      "type": "string",
+      "description": "Biological sex captured during onboarding"
+    },
+    "onboarding_symptoms": {
+      "type": "string",
+      "description": "Comma-separated list of symptoms selected during onboarding"
+    },
+    "onboarding_familiarity": {
+      "type": "string",
+      "description": "User's familiarity with bioenergetic protocols, captured during onboarding"
+    }
+  },
+  "required": [
+    "role"
+  ]
+}

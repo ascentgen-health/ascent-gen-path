@@ -1,0 +1,39 @@
+{
+  "name": "PremiumWaitlist",
+  "type": "object",
+  "properties": {
+    "email": {
+      "type": "string",
+      "description": "Email address of the waitlist signup"
+    },
+    "source": {
+      "type": "string",
+      "description": "Where the signup originated (e.g. trends_page)"
+    },
+    "user_id": {
+      "type": "string",
+      "description": "Base44 user ID if authenticated at time of signup"
+    }
+  },
+  "required": [
+    "email"
+  ],
+  "rls": {
+    "create": true,
+    "read": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}

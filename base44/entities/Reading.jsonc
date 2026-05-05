@@ -1,0 +1,94 @@
+{
+  "name": "Reading",
+  "type": "object",
+  "properties": {
+    "date": {
+      "type": "string",
+      "format": "date",
+      "description": "Date of the reading"
+    },
+    "waking_temp": {
+      "type": "number",
+      "description": "Waking temperature in Fahrenheit"
+    },
+    "postmeal_temp": {
+      "type": "number",
+      "description": "Post-meal temperature in Fahrenheit"
+    },
+    "waking_pulse": {
+      "type": "number",
+      "description": "Waking pulse in BPM"
+    },
+    "postmeal_pulse": {
+      "type": "number",
+      "description": "Post-meal pulse in BPM"
+    },
+    "temp_location": {
+      "type": "string",
+      "enum": [
+        "oral",
+        "axillary"
+      ],
+      "default": "oral",
+      "description": "Measurement location"
+    },
+    "sleep_hours": {
+      "type": "number",
+      "description": "Hours of sleep the previous night (free tier context)"
+    },
+    "stress_level": {
+      "type": "string",
+      "enum": [
+        "low",
+        "moderate",
+        "high"
+      ],
+      "description": "Subjective stress level for the day (free tier context)"
+    },
+    "weight": {
+      "type": "number",
+      "description": "Body weight in lbs (optional context, not used in GQ)"
+    },
+    "notes": {
+      "type": "string",
+      "description": "Optional notes for the day"
+    }
+  },
+  "required": [
+    "date"
+  ],
+  "row_level_security": {
+    "enabled": true,
+    "rules": [
+      {
+        "name": "Admins can read all readings",
+        "effect": "allow",
+        "principal": "authenticated_user",
+        "actions": [
+          "read"
+        ],
+        "condition": {
+          "field": "{{ user.role }}",
+          "operator": "equals",
+          "value": "admin"
+        }
+      },
+      {
+        "name": "Users can only access their own readings",
+        "effect": "allow",
+        "principal": "authenticated_user",
+        "actions": [
+          "read",
+          "create",
+          "update",
+          "delete"
+        ],
+        "condition": {
+          "field": "created_by",
+          "operator": "equals",
+          "value": "{{ user.email }}"
+        }
+      }
+    ]
+  }
+}

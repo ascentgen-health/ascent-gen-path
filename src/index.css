@@ -1,0 +1,108 @@
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500&family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=Jost:wght@300;400;500&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --bg: #080910;
+    --bg2: #0D0E18;
+    --panel: #06070E;
+    --panel2: #0A0B14;
+    --amber: #C8841A;
+    --amber2: #E4A83C;
+    --amber3: #F2C46A;
+    --text: #EDE4CE;
+    --text2: rgba(237,228,206,0.55);
+    --text3: rgba(237,228,206,0.5);
+    --line: rgba(237,228,206,0.08);
+    --green: #7AAE7A;
+  }
+
+  [data-theme="light"] {
+    --bg: #FAFAF8;
+    --bg2: #F3F0E8;
+    --panel: #FFFFFF;
+    --panel2: #FAFAF8;
+    --amber: #8B5E1A;
+    --amber2: #A67A2D;
+    --amber3: #C89941;
+    --text: #0D0A07;
+    --text2: rgba(13,10,7,0.85);
+    --text3: rgba(13,10,7,0.75);
+    --line: rgba(13,10,7,0.12);
+    --green: #4A7A4A;
+
+    --background: 230 20% 5%;
+    --foreground: 40 30% 88%;
+    --card: 232 25% 6%;
+    --card-foreground: 40 30% 88%;
+    --popover: 232 25% 6%;
+    --popover-foreground: 40 30% 88%;
+    --primary: 35 70% 45%;
+    --primary-foreground: 40 30% 95%;
+    --secondary: 232 20% 12%;
+    --secondary-foreground: 40 30% 75%;
+    --muted: 232 20% 10%;
+    --muted-foreground: 40 15% 50%;
+    --accent: 232 20% 12%;
+    --accent-foreground: 40 30% 88%;
+    --destructive: 0 62% 50%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 232 20% 14%;
+    --input: 232 20% 12%;
+    --ring: 35 70% 45%;
+    --radius: 0.4rem;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    background-color: var(--bg);
+    color: var(--text);
+    font-family: 'Jost', sans-serif;
+    font-weight: 300;
+  }
+
+  [data-theme="light"] body {
+    font-weight: 400;
+  }
+
+  /* Grain overlay */
+  body::after {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 999;
+  }
+}
+
+.font-cinzel {
+  font-family: 'Cinzel', serif;
+}
+
+.font-cormorant {
+  font-family: 'Cormorant Garamond', serif;
+}
+
+.font-jost {
+  font-family: 'Jost', sans-serif;
+}
+
+/* Amber glow effect */
+.amber-glow {
+  box-shadow: 0 0 40px rgba(200, 132, 26, 0.08), 0 0 80px rgba(200, 132, 26, 0.04);
+}
+
+/* Scrollbar */
+::-webkit-scrollbar { width: 4px; }
+::-webkit-scrollbar-track { background: var(--panel); }
+::-webkit-scrollbar-thumb { background: rgba(200,132,26,0.3); border-radius: 2px; }
